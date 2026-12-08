@@ -1,77 +1,122 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="TSUKASA URAKAWAのゲーム開発ポートフォリオ。UnityとC#で制作した「Cube Maze」「Shelf Care」「BubblePop」と、企画・操作設計・実装・AI活用への取り組みを紹介します。">
-<title>TSUKASA URAKAWA — Game Programmer</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="works.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCHIVE LOUNGE | Tsukasa Urakawa — Game Programmer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<header class="header"><a class="logo" href="#home" aria-label="TSUKASA URAKAWA・トップへ"><span class="logo-mark">✳</span> TSUKASA URAKAWA<span class="logo-dot">.</span></a><nav aria-label="メインナビゲーション"><a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact <span>↗</span></a></nav></header>
-<main>
-<section class="hero wrap" id="home">
-<div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> GAME PROGRAMMER / PORTFOLIO</p><h1><span class="hero-lead">日々学び続ける。</span><br><span class="pink-text">分析力</span>で、<br>課題を解決<span class="blue-text">。</span></h1><p class="intro">ゲーム作りを通して、<br>人と人がつながるきっかけをつくる。</p><p class="hero-meta">2028年9月卒業予定 ／ ゲームプログラマー志望 ／ Unity・C# ／ プレイ可能：Shelf Care</p><a class="button" href="#works">ゲーム作品を見る <span>↓</span></a></div>
-<div class="hero-art" aria-hidden="true"><span class="art-label">STEP BY STEP</span><span class="spark spark-one">✦</span><span class="spark spark-two">+</span><div class="orbit"></div><div class="game-device"><div class="device-top"><span>PLAY / CREATE</span><i></i></div><div class="screen"><span class="screen-star">✦</span><div class="pixel-heart">♥</div><span class="screen-title">HELLO,<br>PLAYER.</span><span class="screen-start">PRESS START ▸</span><span class="screen-floor"></span></div><div class="controls"><div class="dpad"></div><span class="small-controls">•••</span><div class="game-buttons"><i></i><i></i></div></div></div><span class="art-sticker">made with<br><b>curiosity ✳</b></span><span class="art-note">Build Connections Between People</span></div>
-<div class="hero-bottom"><span>CODE. PLAY. REPEAT.</span><span>SCROLL TO EXPLORE ↓</span></div>
-</section>
-<section class="works-section" id="works"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">01 / SELECTED WORKS</p><h2>制作実績<span class="pink-text">.</span></h2></div></div>
-<div class="works-list" id="works-list"></div>
-<noscript><p>作品の表示にはJavaScriptを有効にしてください。</p></noscript>
-<template id="work-template">
-  <article class="work">
-    <header class="work-header">
-      <div><p class="eyebrow project-number"></p><h3 class="project-title"></h3></div>
-      <span class="project-genre"></span>
-    </header>
-    <div class="work-layout">
-      <div class="work-media">
-        <figure class="gameplay-figure">
-          <div class="media-heading"><span>GAMEPLAY</span><span>プレイ映像</span></div>
-          <div class="video-frame">
-            <div class="video-placeholder"><span class="film-icon" aria-hidden="true">▷</span><strong>プレイ映像</strong><span>ただいま準備中です</span></div>
-          </div>
-          <figcaption class="video-caption"></figcaption>
-        </figure>
-        <figure class="thumbnail-figure">
-          <div class="thumbnail-frame"><span class="thumbnail-placeholder" aria-hidden="true">✳</span></div>
-          <figcaption><span>SCREENSHOT</span><p class="thumbnail-caption"></p></figcaption>
-        </figure>
-      </div>
-      <div class="work-overview">
-        <h4>ゲームについて</h4><p class="project-description"></p>
-        <dl class="project-facts"></dl>
-        <div class="project-resources" aria-label="作品へのリンク"></div>
-      </div>
+  <!-- 背景の空間パーティクル＆グリッドCanvas -->
+  <canvas id="lounge-canvas" aria-hidden="true"></canvas>
+
+  <!-- デバッグモード用HUD -->
+  <div id="debug-hud" class="debug-hud" aria-hidden="true">
+    <span>MODE: ARCHITECT_WIREFRAME</span>
+    <span id="debug-fps">FPS: 60</span>
+    <span id="debug-cursor">POS: 0, 0</span>
+  </div>
+
+  <!-- ヘッダー（ラウンジ案内板） -->
+  <header class="lounge-header">
+    <div class="header-left">
+      <span class="lounge-tag">PRIVATE ARCHIVE &amp; BOOK LOUNGE</span>
+      <h1 class="site-title">Tsukasa Urakawa</h1>
+      <p class="site-subtitle">Game Programmer / Interactive Creator — 本棚から一冊ずつ手に取ってご覧ください</p>
     </div>
-    <div class="development-highlight"><span class="highlight-symbol" aria-hidden="true">✦</span><div><h4>実装のこだわり</h4><p class="project-highlight"></p></div></div>
-    <details class="work-details">
-      <summary><span>開発の工夫・担当内容</span><span class="summary-caption">DEVELOPMENT NOTES</span><span class="summary-toggle" aria-hidden="true"></span></summary>
-      <div class="detail-content development-content"></div>
-    </details>
-    <details class="work-details">
-      <summary><span>遊び方・制作資料</span><span class="summary-caption">PLAY GUIDE & CREDITS</span><span class="summary-toggle" aria-hidden="true"></span></summary>
-      <div class="detail-content guide-content"></div>
-    </details>
-  </article>
-</template>
-</div></section>
-<section class="about wrap" id="about">
-  <div class="section-heading"><div><p class="eyebrow">02 / ABOUT & SKILLS</p><h2>わたしについて<span class="blue-text">.</span></h2></div><span class="little-star" aria-hidden="true">✳</span></div>
-  <div class="about-grid">
-    <div><p class="role">GAME PROGRAMMER</p><h3 class="name">TSUKASA URAKAWA</h3>
-      <p class="about-text">UnityとC#を使い、日々ゲーム制作に取り組んでいます。</p>
-      <p class="about-text">大切にしているのは、実際に遊んで確かめ、原因を分析しながら改善すること。ゲーム作りを通して、人と人がつながるきっかけを生み出したいと考えています。</p>
+
+    <div class="header-controls">
+      <!-- 貸出カード（読了スタンプ） -->
+      <button id="card-status-btn" class="control-pill" title="閲覧記録を確認">
+        <span class="pill-label">LIBRARY CARD</span>
+        <span id="read-counter" class="pill-value">0 / 8</span>
+      </button>
+
+      <!-- サウンド切り替え -->
+      <button id="sound-toggle-btn" class="control-pill" aria-pressed="false" title="ページめくり効果音の切り替え">
+        <span class="pill-label">SOUND</span>
+        <span id="sound-state" class="pill-value">OFF</span>
+      </button>
+
+      <!-- 開発者デバッグビュー切り替え -->
+      <button id="debug-toggle-btn" class="control-pill" aria-pressed="false" title="設計図モード切り替え">
+        <span class="pill-label">VIEW</span>
+        <span id="debug-state" class="pill-value">LOUNGE</span>
+      </button>
     </div>
-    <div class="skills">
-      <div><span class="skill-number">01</span><h3>Languages</h3><p>C#</p></div>
-      <div><span class="skill-number">02</span><h3>Engines & Tools</h3><p>Unity / Visual Studio / ProBuilder<br>JoyShockLibrary / DOTween</p></div>
-      <div><span class="skill-number">03</span><h3>Interests</h3><p>3Dゲーム制作 / UI<br>FPS / パズル</p></div>
+  </header>
+
+  <!-- 索引フィルターバー -->
+  <nav class="index-bar" aria-label="蔵書インデックス">
+    <span class="index-title">INDEX FILTER :</span>
+    <div class="index-buttons" id="filter-buttons">
+      <button class="filter-btn active" data-filter="all">ALL ARCHIVES</button>
+      <button class="filter-btn" data-filter="works">01. WORKS (GAMES)</button>
+      <button class="filter-btn" data-filter="tech">02. PROFILE &amp; TECH</button>
+      <button class="filter-btn" data-filter="lounge">03. BLOG &amp; LINKS</button>
+    </div>
+  </nav>
+
+  <!-- メイン書架エリア -->
+  <main class="lounge-main" id="shelves-container">
+    <!-- JSで書架と背表紙が自動生成されます -->
+  </main>
+
+  <!-- フッター -->
+  <footer class="lounge-footer">
+    <p>&copy; Tsukasa Urakawa — Archive Lounge Portfolio. Select any spine from the shelf to inspect.</p>
+  </footer>
+
+  <!-- 本を開く見開きモーダル -->
+  <div id="book-modal" class="book-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="book-spread" id="book-spread">
+      <button class="close-book-btn" id="close-book-btn" aria-label="本を棚に戻す">
+        <span>RETURN TO SHELF</span>
+        <kbd>ESC</kbd>
+      </button>
+
+      <!-- 左ページ：ビジュアル・カバー・メタ情報 -->
+      <div class="book-page page-left" id="page-left"></div>
+
+      <!-- 中央の綴じ目シャドウ -->
+      <div class="book-gutter" aria-hidden="true"></div>
+
+      <!-- 右ページ：詳細コンテンツ・技術解説 -->
+      <div class="book-page page-right" id="page-right"></div>
+
+      <!-- 前後の本へのページ送り -->
+      <div class="book-nav-controls">
+        <button id="prev-book-btn" class="nav-book-btn" title="前の本へ (←)">← PREV BOOK</button>
+        <span id="book-pagination" class="book-pagination">1 / 8</span>
+        <button id="next-book-btn" class="nav-book-btn" title="次の本へ (→)">NEXT BOOK →</button>
+      </div>
     </div>
   </div>
-</section>
-<section class="contact" id="contact"><div class="wrap"><p class="eyebrow">03 / GET IN TOUCH</p><h2>次のつながりを、<br>ここから<span class="pink-text">。</span><span class="contact-star" aria-hidden="true">✳</span></h2><p>制作作品についてのお問い合わせは、メールからご連絡ください。</p><div class="socials"><a href="https://github.com/TsukasaUrakawa" target="_blank" rel="noopener noreferrer">GitHub ↗<small>@TsukasaUrakawa</small></a><a href="https://x.com/ombPPlwFin" target="_blank" rel="noopener noreferrer">X / Twitter ↗<small>@ombPPlwFin</small></a><a href="mailto:puchuanyuan9@gmail.com">Email ↗<small>puchuanyuan9@gmail.com</small></a></div></div></section>
-</main><footer class="wrap"><span>© <span id="year"></span> TSUKASA URAKAWA</span><span>THANK YOU FOR PLAYING <span class="pink-text">✦</span></span><a href="#home">BACK TO TOP ↑</a></footer>
-<script src="works.js"></script>
-<script src="script.js"></script>
-</body></html>
+
+  <!-- 貸出カードモーダル -->
+  <div id="card-modal" class="card-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-backdrop" id="card-backdrop"></div>
+    <div class="library-card-sheet">
+      <div class="card-sheet-header">
+        <div>
+          <span class="mono-small">ARCHIVE LOUNGE PASS</span>
+          <h2>VISITOR READING RECORD</h2>
+        </div>
+        <button id="close-card-btn" class="close-simple-btn">CLOSE</button>
+      </div>
+      <p class="card-sheet-desc">棚から本を取り出して読むと、閲覧スタンプが記録されます。</p>
+      <div id="stamp-grid" class="stamp-grid"></div>
+      <div id="complete-banner" class="complete-banner hidden">
+        ALL ARCHIVES EXPLORED — すべての蔵書をご覧いただきありがとうございます！
+      </div>
+    </div>
+  </div>
+
+  <script src="books-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
