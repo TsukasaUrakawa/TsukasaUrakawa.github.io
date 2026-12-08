@@ -57,6 +57,7 @@
       justify-content: center;
       background: radial-gradient(circle at 50% 45%, rgba(30, 24, 52, 0.85) 0%, rgba(7, 9, 18, 0.97) 80%);
       transition: opacity 1.1s ease, visibility 1.1s ease;
+      cursor: pointer;
     }
     #title-screen.fade-out {
       opacity: 0;
@@ -167,14 +168,14 @@
 
     /* 一文ずつ表示する物語ボックス */
     .story-box {
-      min-height: 92px;
+      min-height: 96px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(15, 20, 38, 0.65);
+      background: rgba(15, 20, 38, 0.72);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
       padding: 20px 24px;
       margin-bottom: 24px;
@@ -182,14 +183,14 @@
       transition: border-color 0.25s ease, transform 0.2s ease;
     }
     .story-box:hover {
-      border-color: rgba(244, 114, 182, 0.55);
+      border-color: rgba(244, 114, 182, 0.65);
     }
     .story-text {
       font-size: 15px;
       line-height: 1.85;
       color: #f1f5f9;
       opacity: 1;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .story-text.switching {
       opacity: 0;
@@ -877,1067 +878,1044 @@
   </section>
 
   <script>
-    // =========================================================================
-    // 1. タイトル画面の物語テキスト（一文ずつ表示）
-    // =========================================================================
-    const STORY_LINES = [
-      "静かな夜空の奥に、作ったゲームや歩みを収めた小さな魔法図書館があります。",
-      "扉を開けると、光の妖精があなたのために一冊ずつ本を運んできてくれます。",
-      "それでは、扉を開いて中へ入ってみましょう。"
-    ];
+    document.addEventListener("DOMContentLoaded", () => {
+      // =========================================================================
+      // 1. タイトル画面の物語テキスト（一文ずつ表示）
+      // =========================================================================
+      const STORY_LINES = [
+        "静かな夜空の奥に、作ったゲームや歩みを収めた小さな魔法図書館があります。",
+        "扉を開けると、光の妖精があなたのために一冊ずつ本を運んできてくれます。",
+        "それでは、扉を開いて中へ入ってみましょう。"
+      ];
 
-    // =========================================================================
-    // 2. 4冊の魔導書データ（①制作ゲーム → ②自己紹介 → ③技術 → ④SNS・ブログ）
-    // =========================================================================
-    const BOOKS = [
-      {
-        id: "works",
-        chapterLabel: "第1の魔導書",
-        title: "制作ゲーム作品集",
-        subtitle: "これまで制作した3つのゲーム",
-        coverColor: "#4a2545",
-        accentColor: "#f472b6",
-        pages: [
-          {
-            chapter: "作品 1 / 3",
-            heading: "CubeMaze",
-            subtitle: "コントローラーのジャイロ機能で3Dの迷路を傾ける空間パズル",
-            image: "cubemaze-title.png",
-            tags: ["Unity", "C#", "ジャイロ操作", "クォータニオン"],
-            sections: [
-              {
-                title: "どんなゲーム？",
-                body: "コントローラーのジャイロ機能を利用して3Dの迷路そのものを傾け、球を転がしてゴールまで運ぶゲームです。これまでの作品はAIの力も借りながら制作してきましたが、基礎力がだいぶついてきた現在は、AIをなるべく使わずにコーディングする技術を養っています。"
-              },
-              {
-                title: "工夫した点",
-                list: [
-                  "迷路をジャイロで動かす際にクォータニオンを使いました",
-                  "最初はY軸の傾きも反映させていたせいで、沢山傾けると段々迷路がずれていく現象が起きました",
-                  "解決するためにY軸のみを除外したクォータニオンで傾ける仕様に変更し、ズレのない操作感を実現しました"
-                ]
-              }
-            ],
-            links: [
-              { label: "プレイ動画を見る (YouTube)", url: "https://youtu.be/-sXhO8FJoLk", primary: true },
-              { label: "ソースコードを見る (GitHub)", url: "https://github.com/TsukasaUrakawa/CubeMaze", primary: false }
-            ]
-          },
-          {
-            chapter: "作品 2 / 3",
-            heading: "BubblePop",
-            subtitle: "2日間のインターンで挑んだAndroid向けハイスコアパズル",
-            image: "bubblepop-feature.png",
-            tags: ["Unity", "Android", "2日間インターン", "バイブコーディング"],
-            sections: [
-              {
-                title: "どんなゲーム？",
-                body: "Android向けに開発した、2日間のインターンシップで作成したハイスコアを目指すパズルゲームです。"
-              },
-              {
-                title: "工夫した点・開発エピソード",
-                list: [
-                  "短い期間の中でAIをフル活用したバイブコーディングで制作しました",
-                  "初めての経験でうまくいかないことばかりで、1日目でロジックとゲームの大部分を完成させなければならなかったのですが、当日の時間内では終わらず夜鍋して終わらせました",
-                  "この経験が「AIをうまく活用しよう」と思った大きなきっかけになりました"
-                ]
-              }
-            ],
-            links: [
-              { label: "ソースコードを見る (GitHub)", url: "https://github.com/TsukasaUrakawa/BubblePop", primary: true }
-            ]
-          },
-          {
-            chapter: "作品 3 / 3",
-            heading: "Shelf Care",
-            subtitle: "人生で初めて自分で企画し、手触りを追求したパズルゲーム",
-            image: "shelf-care-gameplay.png",
-            tags: ["Unity", "初企画作品", "UI・視認性改善", "UnityRoom公開中"],
-            sections: [
-              {
-                title: "どんなゲーム？",
-                body: "人生で初めて自分で企画して、AIを活用しながら制作した作品です。沢山修正を重ねて今の形になりました。ブラウザからそのまま遊べます。"
-              },
-              {
-                title: "工夫した点",
-                list: [
-                  "最初は幾何学模様のつなぎ目が見づらく、並べる順番が分かりづらいという課題がありました",
-                  "そこをうまくAIに指示したり、手触りを何度も検証しながら変更していきました"
-                ]
-              }
-            ],
-            links: [
-              { label: "ブラウザで遊ぶ (UnityRoom)", url: "https://unityroom.com/games/shelf-care", primary: true },
-              { label: "プレイ動画を見る (YouTube)", url: "https://youtu.be/PTnkvaDPf9c", primary: false },
-              { label: "ソースコードを見る (GitHub)", url: "https://github.com/TsukasaUrakawa/First-Game", primary: false }
-            ]
-          }
-        ]
-      },
-      {
-        id: "profile",
-        chapterLabel: "第2の魔導書",
-        title: "自己紹介",
-        subtitle: "Tsukasa Urakawa について",
-        coverColor: "#1e3a5f",
-        accentColor: "#38bdf8",
-        pages: [
-          {
-            chapter: "自己紹介",
-            heading: "Tsukasa Urakawa",
-            subtitle: "ゲームプログラマー志望 / ものづくりクリエイター",
-            image: null,
-            tags: ["ゲーム制作", "プログラミング", "手触り重視"],
-            sections: [
-              {
-                title: "はじめまして",
-                body: "はじめまして、Tsukasa Urakawa です。遊んでくれた人が「触っていて気持ちいい」「もう一回遊びたい」と感じられるゲームを目指して制作しています。（※この文章は後ほどご自身の言葉に書き換えましょう）"
-              },
-              {
-                title: "大切にしていること",
-                list: [
-                  "操作した瞬間の心地よさや反応の良さにこだわること",
-                  "あとから機能を追加しやすい、わかりやすく整理されたプログラムを書くこと",
-                  "思いついたアイデアをまず形にして試してみること"
-                ]
-              }
-            ],
-            links: [
-              { label: "GitHub プロフィール", url: "https://github.com/TsukasaUrakawa", primary: true }
-            ]
-          }
-        ]
-      },
-      {
-        id: "skills",
-        chapterLabel: "第3の魔導書",
-        title: "スキル・技術一覧",
-        subtitle: "開発に使っている言語や道具",
-        coverColor: "#2d325a",
-        accentColor: "#a78bfa",
-        pages: [
-          {
-            chapter: "技術一覧",
-            heading: "使用技術・ツール",
-            subtitle: "ゲーム制作とプログラム開発のスキル",
-            image: null,
-            tags: ["Unity", "C#", "C++", "HTML / CSS / JS", "GitHub"],
-            sections: [
-              {
-                title: "言語・ゲームエンジン",
-                list: [
-                  "ゲーム開発：Unity (C#) / C++ / Webブラウザゲーム (JavaScript)",
-                  "Web制作：HTML5 / CSS3 / JavaScript",
-                  "バージョン管理：Git / GitHub"
-                ]
-              },
-              {
-                title: "できること・得意なこと",
-                list: [
-                  "ゲームの進行管理やキャラクターの移動・当たり判定の実装",
-                  "画面の演出やUI（ボタンやメニュー）の動きづくり",
-                  "遊びやすさを調整するための仕組みづくり"
-                ]
-              }
-            ],
-            links: []
-          }
-        ]
-      },
-      {
-        id: "sns",
-        chapterLabel: "第4の魔導書",
-        title: "SNS・開発ブログ窓口",
-        subtitle: "日々の記録と連絡先",
-        coverColor: "#1d4454",
-        accentColor: "#38bdf8",
-        pages: [
-          {
-            chapter: "SNS・ブログ",
-            heading: "開発ブログ・SNS",
-            subtitle: "制作の進捗や今後の発信予定",
-            image: null,
-            tags: ["X (Twitter)", "開発ブログ（準備中）", "GitHub"],
-            sections: [
-              {
-                title: "開発ブログ（ただいま準備中）",
-                body: "現在、ゲーム制作の記録や工夫したポイントをまとめたブログを準備しています。公開でき次第、このページから読めるようにします。"
-              },
-              {
-                title: "SNS・各種リンク",
-                list: [
-                  "X (Twitter)：制作中のゲームの進捗などを発信予定です（※ご自身のURLに変更してください）",
-                  "GitHub：これまでに作った作品のソースコードを公開しています"
-                ]
-              }
-            ],
-            links: [
-              { label: "X (Twitter) を開く", url: "https://x.com/", primary: true },
-              { label: "GitHub を開く", url: "https://github.com/TsukasaUrakawa", primary: false }
-            ]
-          }
-        ]
-      }
-    ];
-
-    // =========================================================================
-    // 3. 明るくキラキラした魔法サウンド（スポットライト照射中のループ音なし）
-    // =========================================================================
-    class FairyAudio {
-      constructor() {
-        this.enabled = true;
-        this.ctx = null;
-      }
-      ensureContext() {
-        if (!this.ctx) {
-          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      // =========================================================================
+      // 2. 4冊の魔導書データ（①制作ゲーム → ②自己紹介 → ③技術 → ④SNS・ブログ）
+      // =========================================================================
+      const BOOKS = [
+        {
+          id: "works",
+          chapterLabel: "第1の魔導書",
+          title: "制作ゲーム作品集",
+          subtitle: "これまで制作した3つのゲーム",
+          coverColor: "#4a2545",
+          accentColor: "#f472b6",
+          pages: [
+            {
+              chapter: "作品 1 / 3",
+              heading: "CubeMaze",
+              subtitle: "コントローラーのジャイロ機能で3Dの迷路を傾ける空間パズル",
+              image: "cubemaze-title.png",
+              tags: ["Unity", "C#", "ジャイロ操作", "クォータニオン"],
+              sections: [
+                {
+                  title: "どんなゲーム？",
+                  body: "コントローラーのジャイロ機能を利用して3Dの迷路そのものを傾け、球を転がしてゴールまで運ぶゲームです。これまでの作品はAIの力も借りながら制作してきましたが、基礎力がだいぶついてきた現在は、AIをなるべく使わずにコーディングする技術を養っています。"
+                },
+                {
+                  title: "工夫した点",
+                  list: [
+                    "迷路をジャイロで動かす際にクォータニオンを使いました",
+                    "最初はY軸の傾きも反映させていたせいで、沢山傾けると段々迷路がずれていく現象が起きました",
+                    "解決するためにY軸のみを除外したクォータニオンで傾ける仕様に変更し、ズレのない操作感を実現しました"
+                  ]
+                }
+              ],
+              links: [
+                { label: "プレイ動画を見る (YouTube)", url: "https://youtu.be/-sXhO8FJoLk", primary: true },
+                { label: "ソースコードを見る (GitHub)", url: "https://github.com/TsukasaUrakawa/CubeMaze", primary: false }
+              ]
+            },
+            {
+              chapter: "作品 2 / 3",
+              heading: "BubblePop",
+              subtitle: "2日間のインターンで挑んだAndroid向けハイスコアパズル",
+              image: "bubblepop-feature.png",
+              tags: ["Unity", "Android", "2日間インターン", "バイブコーディング"],
+              sections: [
+                {
+                  title: "どんなゲーム？",
+                  body: "Android向けに開発した、2日間のインターンシップで作成したハイスコアを目指すパズルゲームです。"
+                },
+                {
+                  title: "工夫した点・開発エピソード",
+                  list: [
+                    "短い期間の中でAIをフル活用したバイブコーディングで制作しました",
+                    "初めての経験でうまくいかないことばかりで、1日目でロジックとゲームの大部分を完成させなければならなかったのですが、当日の時間内では終わらず夜鍋して終わらせました",
+                    "この経験が「AIをうまく活用しよう」と思った大きなきっかけになりました"
+                  ]
+                }
+              ],
+              links: [
+                { label: "ソースコードを見る (GitHub)", url: "https://github.com/TsukasaUrakawa/BubblePop", primary: true }
+              ]
+            },
+            {
+              chapter: "作品 3 / 3",
+              heading: "Shelf Care",
+              subtitle: "人生で初めて自分で企画し、手触りを追求したパズルゲーム",
+              image: "shelf-care-gameplay.png",
+              tags: ["Unity", "初企画作品", "UI・視認性改善", "UnityRoom公開中"],
+              sections: [
+                {
+                  title: "どんなゲーム？",
+                  body: "人生で初めて自分で企画して、AIを活用しながら制作した作品です。沢山修正を重ねて今の形になりました。ブラウザからそのまま遊べます。"
+                },
+                {
+                  title: "工夫した点",
+                  list: [
+                    "最初は幾何学模様のつなぎ目が見づらく、並べる順番が分かりづらいという課題がありました",
+                    "そこをうまくAIに指示したり、手触りを何度も検証しながら変更していきました"
+                  ]
+                }
+              ],
+              links: [
+                { label: "ブラウザで遊ぶ (UnityRoom)", url: "https://unityroom.com/games/shelf-care", primary: true },
+                { label: "プレイ動画を見る (YouTube)", url: "https://youtu.be/PTnkvaDPf9c", primary: false },
+                { label: "ソースコードを見る (GitHub)", url: "https://github.com/TsukasaUrakawa/First-Game", primary: false }
+              ]
+            }
+          ]
+        },
+        {
+          id: "profile",
+          chapterLabel: "第2の魔導書",
+          title: "自己紹介",
+          subtitle: "Tsukasa Urakawa について",
+          coverColor: "#1e3a5f",
+          accentColor: "#38bdf8",
+          pages: [
+            {
+              chapter: "自己紹介",
+              heading: "Tsukasa Urakawa",
+              subtitle: "ゲームプログラマー志望 / ものづくりクリエイター",
+              image: null,
+              tags: ["ゲーム制作", "プログラミング", "手触り重視"],
+              sections: [
+                {
+                  title: "はじめまして",
+                  body: "はじめまして、Tsukasa Urakawa です。遊んでくれた人が「触っていて気持ちいい」「もう一回遊びたい」と感じられるゲームを目指して制作しています。（※この文章は後ほどご自身の言葉に書き換えましょう）"
+                },
+                {
+                  title: "大切にしていること",
+                  list: [
+                    "操作した瞬間の心地よさや反応の良さにこだわること",
+                    "あとから機能を追加しやすい、わかりやすく整理されたプログラムを書くこと",
+                    "思いついたアイデアをまず形にして試してみること"
+                  ]
+                }
+              ],
+              links: [
+                { label: "GitHub プロフィール", url: "https://github.com/TsukasaUrakawa", primary: true }
+              ]
+            }
+          ]
+        },
+        {
+          id: "skills",
+          chapterLabel: "第3の魔導書",
+          title: "スキル・技術一覧",
+          subtitle: "開発に使っている言語や道具",
+          coverColor: "#2d325a",
+          accentColor: "#a78bfa",
+          pages: [
+            {
+              chapter: "技術一覧",
+              heading: "使用技術・ツール",
+              subtitle: "ゲーム制作とプログラム開発のスキル",
+              image: null,
+              tags: ["Unity", "C#", "C++", "HTML / CSS / JS", "GitHub"],
+              sections: [
+                {
+                  title: "言語・ゲームエンジン",
+                  list: [
+                    "ゲーム開発：Unity (C#) / C++ / Webブラウザゲーム (JavaScript)",
+                    "Web制作：HTML5 / CSS3 / JavaScript",
+                    "バージョン管理：Git / GitHub"
+                  ]
+                },
+                {
+                  title: "できること・得意なこと",
+                  list: [
+                    "ゲームの進行管理やキャラクターの移動・当たり判定の実装",
+                    "画面の演出やUI（ボタンやメニュー）の動きづくり",
+                    "遊びやすさを調整するための仕組みづくり"
+                  ]
+                }
+              ],
+              links: []
+            }
+          ]
+        },
+        {
+          id: "sns",
+          chapterLabel: "第4の魔導書",
+          title: "SNS・開発ブログ窓口",
+          subtitle: "日々の記録と連絡先",
+          coverColor: "#1d4454",
+          accentColor: "#38bdf8",
+          pages: [
+            {
+              chapter: "SNS・ブログ",
+              heading: "開発ブログ・SNS",
+              subtitle: "制作の進捗や今後の発信予定",
+              image: null,
+              tags: ["X (Twitter)", "開発ブログ（準備中）", "GitHub"],
+              sections: [
+                {
+                  title: "開発ブログ（ただいま準備中）",
+                  body: "現在、ゲーム制作の記録や工夫したポイントをまとめたブログを準備しています。公開でき次第、このページから読めるようにします。"
+                },
+                {
+                  title: "SNS・各種リンク",
+                  list: [
+                    "X (Twitter)：制作中のゲームの進捗などを発信予定です（※ご自身のURLに変更してください）",
+                    "GitHub：これまでに作った作品のソースコードを公開しています"
+                  ]
+                }
+              ],
+              links: [
+                { label: "X (Twitter) を開く", url: "https://x.com/", primary: true },
+                { label: "GitHub を開く", url: "https://github.com/TsukasaUrakawa", primary: false }
+              ]
+            }
+          ]
         }
-        if (this.ctx.state === "suspended") {
-          this.ctx.resume();
+      ];
+
+      // =========================================================================
+      // 3. 明るくキラキラした魔法サウンド（スポットライト照射中のループ音なし）
+      // =========================================================================
+      class FairyAudio {
+        constructor() {
+          this.enabled = true;
+          this.ctx = null;
+        }
+        ensureContext() {
+          if (!this.ctx) {
+            this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume();
+          }
+        }
+        playSparkle(notes = [783.99, 1046.5, 1318.51, 1567.98], step = 0.055, volume = 0.055) {
+          if (!this.enabled) return;
+          try {
+            this.ensureContext();
+            const now = this.ctx.currentTime;
+            notes.forEach((freq, i) => {
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, now + i * step);
+              gain.gain.setValueAtTime(0.0001, now + i * step);
+              gain.gain.linearRampToValueAtTime(volume, now + i * step + 0.015);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + i * step + 0.55);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(now + i * step);
+              osc.stop(now + i * step + 0.6);
+            });
+          } catch (_) {}
+        }
+        playStoryTick() {
+          this.playSparkle([987.77, 1318.51], 0.04, 0.035);
+        }
+        playDoorOpen() {
+          this.playSparkle([523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98], 0.07, 0.055);
+        }
+        playSpotlightArrive() {
+          this.playSparkle([880, 1174.66, 1318.51, 1760], 0.05, 0.05);
+        }
+        playBookOpen() {
+          this.playSparkle([659.25, 880, 1174.66, 1318.51, 1760, 2093], 0.042, 0.06);
+        }
+        playPageTurn() {
+          this.playSparkle([1046.5, 1318.51], 0.035, 0.035);
+        }
+        playExitComplete() {
+          this.playSparkle([523.25, 659.25, 783.99, 987.77, 1318.51, 1567.98, 2093], 0.075, 0.055);
         }
       }
-      playSparkle(notes = [783.99, 1046.5, 1318.51, 1567.98], step = 0.055, volume = 0.055) {
-        if (!this.enabled) return;
-        try {
-          this.ensureContext();
-          const now = this.ctx.currentTime;
-          notes.forEach((freq, i) => {
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, now + i * step);
-            gain.gain.setValueAtTime(0.0001, now + i * step);
-            gain.gain.linearRampToValueAtTime(volume, now + i * step + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * step + 0.55);
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now + i * step);
-            osc.stop(now + i * step + 0.6);
-          });
-        } catch (_) {}
+      const audio = new FairyAudio();
+
+      // =========================================================================
+      // 4. タイトル画面（一文ずつ物語を表示・画面クリックで進行）
+      // =========================================================================
+      let storyStep = 0;
+      const storyTextEl = document.getElementById("story-text");
+      const storyHintEl = document.getElementById("story-hint");
+      const enterLibraryBtn = document.getElementById("enter-library-btn");
+      const titleScreen = document.getElementById("title-screen");
+
+      storyTextEl.textContent = STORY_LINES[0];
+
+      function advanceStory() {
+        if (storyStep < STORY_LINES.length - 1) {
+          storyStep++;
+          audio.playStoryTick();
+          storyTextEl.classList.add("switching");
+          setTimeout(() => {
+            storyTextEl.textContent = STORY_LINES[storyStep];
+            storyTextEl.classList.remove("switching");
+            if (storyStep === STORY_LINES.length - 1) {
+              storyHintEl.style.display = "none";
+              enterLibraryBtn.classList.remove("hidden");
+            }
+          }, 180);
+        }
       }
-      playStoryTick() {
-        this.playSparkle([987.77, 1318.51], 0.04, 0.035);
-      }
-      playDoorOpen() {
-        this.playSparkle([523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98], 0.07, 0.055);
-      }
-      playSpotlightArrive() {
-        this.playSparkle([880, 1174.66, 1318.51, 1760], 0.05, 0.05);
-      }
-      playBookOpen() {
-        this.playSparkle([659.25, 880, 1174.66, 1318.51, 1760, 2093], 0.042, 0.06);
-      }
-      playPageTurn() {
-        this.playSparkle([1046.5, 1318.51], 0.035, 0.035);
-      }
-      playExitComplete() {
-        this.playSparkle([523.25, 659.25, 783.99, 987.77, 1318.51, 1567.98, 2093], 0.075, 0.055);
-      }
-    }
-    const audio = new FairyAudio();
 
-    // =========================================================================
-    // 4. タイトル画面（一文ずつ物語を表示）
-    // =========================================================================
-    let storyStep = 0;
-    const storyBox = document.getElementById("story-box");
-    const storyTextEl = document.getElementById("story-text");
-    const storyHintEl = document.getElementById("story-hint");
-    const enterLibraryBtn = document.getElementById("enter-library-btn");
-    const titleScreen = document.getElementById("title-screen");
-
-    storyTextEl.textContent = STORY_LINES[0];
-
-    function advanceStory() {
-      if (storyStep < STORY_LINES.length - 1) {
-        storyStep++;
-        audio.playStoryTick();
-        storyTextEl.classList.add("switching");
-        setTimeout(() => {
-          storyTextEl.textContent = STORY_LINES[storyStep];
-          storyTextEl.classList.remove("switching");
-          if (storyStep === STORY_LINES.length - 1) {
-            storyHintEl.style.display = "none";
-            enterLibraryBtn.classList.remove("hidden");
-          }
-        }, 200);
-      }
-    }
-
-    storyBox.addEventListener("click", advanceStory);
-    storyBox.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") advanceStory();
-    });
-
-    // =========================================================================
-    // 5. 状態管理（4冊順番進行・スポットライト・退館・記憶再表示）
-    // =========================================================================
-    const STATE = {
-      TITLE: "TITLE",
-      FLYING: "FLYING",       // 妖精が本を運んでいる最中（館内は暗くトレイルが光る）
-      SPOTLIGHT: "SPOTLIGHT", // 中央到達 → スポットライト点灯＆上部タイトル表示
-      READING: "READING",     // 本を開いて閲覧中（背景カメラ固定）
-      EXITING: "EXITING",     // 4冊読了後、出口の光へ進む
-      EXITED: "EXITED"        // 退館後「ご来館ありがとうございました」画面（背景カメラ固定）
-    };
-
-    let currentState = STATE.TITLE;
-    let currentBookIdx = 0;
-    let isMemoryMode = false; // 退館後の「記憶を思い出す」閲覧フラグ
-    let flyProgress = 0;
-    let spotlightIntensity = 0;
-    let cameraZ = 14;
-    let targetCameraZ = 4;
-    let exitDoorGlow = 0;
-
-    // 妖精の軌跡トレイル＆キラキラ粒子
-    let fairyTrail = [];
-    let fairySparks = [];
-
-    // 3D空間上の現在の本の座標
-    let bookPos = { x: -7, y: 2.5, z: -12 };
-    let bookRotY = 0;
-    let bookHover = false;
-
-    const libraryHud = document.getElementById("library-hud");
-    const progressText = document.getElementById("progress-text");
-    const progressDots = document.getElementById("progress-dots");
-    const floatingBookLabel = document.getElementById("floating-book-label");
-    const labelChapter = document.getElementById("label-chapter");
-    const labelTitle = document.getElementById("label-title");
-    const bottomGuide = document.getElementById("bottom-guide");
-    const exitScreen = document.getElementById("exit-screen");
-    const memoryGrid = document.getElementById("memory-grid");
-
-    function updateProgressHUD() {
-      const displayIdx = Math.min(currentBookIdx, BOOKS.length - 1);
-      progressText.textContent = `第 ${displayIdx + 1} 冊 / 全 ${BOOKS.length} 冊`;
-      const dots = progressDots.querySelectorAll(".p-dot");
-      dots.forEach((dot, i) => {
-        dot.classList.remove("done", "current");
-        if (i < currentBookIdx) dot.classList.add("done");
-        else if (i === currentBookIdx) dot.classList.add("current");
-      });
-    }
-
-    function startFairyFlight(bookIndex) {
-      currentBookIdx = bookIndex;
-      currentState = STATE.FLYING;
-      flyProgress = 0;
-      spotlightIntensity = 0;
-      fairyTrail = [];
-      floatingBookLabel.classList.remove("show");
-      bottomGuide.textContent = "光の妖精が次の本を運んでいます…";
-      updateProgressHUD();
-      targetCameraZ = 4 - bookIndex * 4.5;
-    }
-
-    enterLibraryBtn.addEventListener("click", () => {
-      audio.playDoorOpen();
-      titleScreen.classList.add("opening");
-      setTimeout(() => {
-        titleScreen.classList.add("fade-out");
-        libraryHud.classList.add("visible");
-        startFairyFlight(0);
-      }, 650);
-    });
-
-    // 効果音オン・オフ
-    const soundBtn = document.getElementById("sound-btn");
-    soundBtn.addEventListener("click", () => {
-      audio.enabled = !audio.enabled;
-      soundBtn.textContent = `効果音：${audio.enabled ? "オン" : "オフ"}`;
-      if (audio.enabled) audio.playPageTurn();
-    });
-
-    // =========================================================================
-    // 6. 本を開くモーダル＆魔法開封エフェクト
-    // =========================================================================
-    const bookReaderModal = document.getElementById("book-reader-modal");
-    const readerBackdrop = document.getElementById("reader-backdrop");
-    const closeBookBtn = document.getElementById("close-book-btn");
-    const pageLeft = document.getElementById("page-left");
-    const pageRight = document.getElementById("page-right");
-
-    const burstCanvas = document.getElementById("burst-fx-canvas");
-    const burstCtx = burstCanvas.getContext("2d");
-    let burstEffects = [];
-
-    function resizeBurstCanvas() {
-      burstCanvas.width = window.innerWidth;
-      burstCanvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resizeBurstCanvas);
-    resizeBurstCanvas();
-
-    function triggerMagicBurst() {
-      const cx = burstCanvas.width * 0.5;
-      const cy = burstCanvas.height * 0.5;
-
-      burstEffects.push({
-        type: "circle",
-        x: cx,
-        y: cy,
-        radius: 16,
-        maxRadius: Math.min(burstCanvas.width, burstCanvas.height) * 0.45,
-        alpha: 1,
-        rotation: 0
+      titleScreen.addEventListener("click", (e) => {
+        if (e.target.closest("#enter-library-btn")) return;
+        advanceStory();
       });
 
-      for (let i = 0; i < 65; i++) {
-        const angle = (Math.PI * 2 * i) / 65 + (Math.random() - 0.5) * 0.25;
-        const speed = 2.2 + Math.random() * 6.8;
-        burstEffects.push({
-          type: "spark",
-          x: cx,
-          y: cy,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.5,
-          size: 1.8 + Math.random() * 3.2,
-          alpha: 1,
-          decay: 0.014 + Math.random() * 0.012,
-          color: i % 2 === 0 ? "#f472b6" : "#38bdf8"
+      titleScreen.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          advanceStory();
+        }
+      });
+
+      // =========================================================================
+      // 5. 状態管理（4冊順番進行・スポットライト・退館・記憶再表示）
+      // =========================================================================
+      const STATE = {
+        TITLE: "TITLE",
+        FLYING: "FLYING",
+        SPOTLIGHT: "SPOTLIGHT",
+        READING: "READING",
+        EXITING: "EXITING",
+        EXITED: "EXITED"
+      };
+
+      let currentState = STATE.TITLE;
+      let currentBookIdx = 0;
+      let isMemoryMode = false;
+      let flyProgress = 0;
+      let spotlightIntensity = 0;
+      let cameraZ = 14;
+      let targetCameraZ = 4;
+      let exitDoorGlow = 0;
+
+      let fairyTrail = [];
+      let fairySparks = [];
+
+      let bookPos = { x: -7, y: 2.5, z: -12 };
+      let bookRotY = 0;
+      let bookHover = false;
+
+      const libraryHud = document.getElementById("library-hud");
+      const progressText = document.getElementById("progress-text");
+      const progressDots = document.getElementById("progress-dots");
+      const floatingBookLabel = document.getElementById("floating-book-label");
+      const labelChapter = document.getElementById("label-chapter");
+      const labelTitle = document.getElementById("label-title");
+      const bottomGuide = document.getElementById("bottom-guide");
+      const exitScreen = document.getElementById("exit-screen");
+      const memoryGrid = document.getElementById("memory-grid");
+
+      function updateProgressHUD() {
+        const displayIdx = Math.min(currentBookIdx, BOOKS.length - 1);
+        progressText.textContent = `第 ${displayIdx + 1} 冊 / 全 ${BOOKS.length} 冊`;
+        const dots = progressDots.querySelectorAll(".p-dot");
+        dots.forEach((dot, i) => {
+          dot.classList.remove("done", "current");
+          if (i < currentBookIdx) dot.classList.add("done");
+          else if (i === currentBookIdx) dot.classList.add("current");
         });
       }
-    }
 
-    function drawBurstEffects() {
-      burstCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
-      if (burstEffects.length === 0) return;
-
-      burstEffects = burstEffects.filter((fx) => fx.alpha > 0.01);
-      burstEffects.forEach((fx) => {
-        if (fx.type === "circle") {
-          fx.radius += (fx.maxRadius - fx.radius) * 0.08;
-          fx.rotation += 0.025;
-          fx.alpha *= 0.96;
-
-          burstCtx.save();
-          burstCtx.translate(fx.x, fx.y);
-          burstCtx.rotate(fx.rotation);
-          burstCtx.globalAlpha = fx.alpha;
-
-          const grad = burstCtx.createLinearGradient(-fx.radius, -fx.radius, fx.radius, fx.radius);
-          grad.addColorStop(0, "#f472b6");
-          grad.addColorStop(1, "#38bdf8");
-          burstCtx.strokeStyle = grad;
-          burstCtx.lineWidth = 1.8;
-
-          burstCtx.beginPath();
-          burstCtx.arc(0, 0, fx.radius, 0, Math.PI * 2);
-          burstCtx.stroke();
-
-          burstCtx.beginPath();
-          burstCtx.arc(0, 0, fx.radius * 0.78, 0, Math.PI * 2);
-          burstCtx.stroke();
-
-          for (let t = 0; t < 2; t++) {
-            burstCtx.beginPath();
-            for (let k = 0; k < 3; k++) {
-              const a = (Math.PI * 2 * k) / 3 + (t * Math.PI) / 3;
-              const px = Math.cos(a) * fx.radius * 0.9;
-              const py = Math.sin(a) * fx.radius * 0.9;
-              if (k === 0) burstCtx.moveTo(px, py);
-              else burstCtx.lineTo(px, py);
-            }
-            burstCtx.closePath();
-            burstCtx.stroke();
-          }
-          burstCtx.restore();
-        } else if (fx.type === "spark") {
-          fx.x += fx.vx;
-          fx.y += fx.vy;
-          fx.vx *= 0.96;
-          fx.vy *= 0.96;
-          fx.alpha -= fx.decay;
-
-          burstCtx.save();
-          burstCtx.globalAlpha = Math.max(0, fx.alpha);
-          burstCtx.fillStyle = fx.color;
-          burstCtx.shadowBlur = 10;
-          burstCtx.shadowColor = fx.color;
-          burstCtx.beginPath();
-          burstCtx.arc(fx.x, fx.y, fx.size, 0, Math.PI * 2);
-          burstCtx.fill();
-          burstCtx.restore();
-        }
-      });
-    }
-
-    function openBookModal(bookIndex, memoryMode = false) {
-      isMemoryMode = memoryMode;
-      if (!memoryMode) {
-        currentState = STATE.READING;
+      function startFairyFlight(bookIndex) {
+        currentBookIdx = bookIndex;
+        currentState = STATE.FLYING;
+        flyProgress = 0;
+        spotlightIntensity = 0;
+        fairyTrail = [];
         floatingBookLabel.classList.remove("show");
+        bottomGuide.textContent = "光の妖精が次の本を運んでいます…";
+        updateProgressHUD();
+        targetCameraZ = 4 - bookIndex * 4.5;
       }
 
-      audio.playBookOpen();
-      triggerMagicBurst();
-      renderBookPages(bookIndex, 0);
-
-      bookReaderModal.classList.remove("book-opened");
-      bookReaderModal.classList.add("active");
-      bookReaderModal.setAttribute("aria-hidden", "false");
-
-      requestAnimationFrame(() => {
+      enterLibraryBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        audio.playDoorOpen();
+        titleScreen.classList.add("opening");
         setTimeout(() => {
-          bookReaderModal.classList.add("book-opened");
-        }, 80);
+          titleScreen.classList.add("fade-out");
+          libraryHud.classList.add("visible");
+          startFairyFlight(0);
+        }, 650);
       });
-    }
 
-    function renderBookPages(bookIdx, pageIdx) {
-      const book = BOOKS[bookIdx];
-      const page = book.pages[pageIdx];
+      const soundBtn = document.getElementById("sound-btn");
+      soundBtn.addEventListener("click", () => {
+        audio.enabled = !audio.enabled;
+        soundBtn.textContent = `効果音：${audio.enabled ? "オン" : "オフ"}`;
+        if (audio.enabled) audio.playPageTurn();
+      });
 
-      let mediaHTML = "";
-      if (page.image) {
-        mediaHTML = `
-          <div class="artwork-frame">
-            <img src="${page.image}" alt="${page.heading}"
-                 onerror="this.parentElement.innerHTML='<div style=\\'padding:32px 16px;text-align:center;color:#93c5fd;font-size:13px;\\'>${page.heading}</div>'" />
-          </div>
-        `;
+      // =========================================================================
+      // 6. 本を開くモーダル＆魔法開封エフェクト
+      // =========================================================================
+      const bookReaderModal = document.getElementById("book-reader-modal");
+      const readerBackdrop = document.getElementById("reader-backdrop");
+      const closeBookBtn = document.getElementById("close-book-btn");
+      const pageLeft = document.getElementById("page-left");
+      const pageRight = document.getElementById("page-right");
+
+      const burstCanvas = document.getElementById("burst-fx-canvas");
+      const burstCtx = burstCanvas.getContext("2d");
+      let burstEffects = [];
+
+      function resizeBurstCanvas() {
+        burstCanvas.width = window.innerWidth;
+        burstCanvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeBurstCanvas);
+      resizeBurstCanvas();
+
+      function triggerMagicBurst() {
+        const cx = burstCanvas.width * 0.5;
+        const cy = burstCanvas.height * 0.5;
+
+        burstEffects.push({
+          type: "circle",
+          x: cx,
+          y: cy,
+          radius: 16,
+          maxRadius: Math.min(burstCanvas.width, burstCanvas.height) * 0.45,
+          alpha: 1,
+          rotation: 0
+        });
+
+        for (let i = 0; i < 65; i++) {
+          const angle = (Math.PI * 2 * i) / 65 + (Math.random() - 0.5) * 0.25;
+          const speed = 2.2 + Math.random() * 6.8;
+          burstEffects.push({
+            type: "spark",
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.5,
+            size: 1.8 + Math.random() * 3.2,
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.012,
+            color: i % 2 === 0 ? "#f472b6" : "#38bdf8"
+          });
+        }
       }
 
-      const tagsHTML = page.tags.map((t) => `<span class="pill-tag"># ${t}</span>`).join("");
+      function drawBurstEffects() {
+        burstCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+        if (burstEffects.length === 0) return;
 
-      pageLeft.innerHTML = `
-        <span class="chapter-badge">${book.chapterLabel}</span>
-        <h2 class="page-heading">${page.heading}</h2>
-        <p class="page-sub">${page.subtitle}</p>
-        ${mediaHTML}
-        <div class="pill-tags">${tagsHTML}</div>
-      `;
+        burstEffects = burstEffects.filter((fx) => fx.alpha > 0.01);
+        burstEffects.forEach((fx) => {
+          if (fx.type === "circle") {
+            fx.radius += (fx.maxRadius - fx.radius) * 0.08;
+            fx.rotation += 0.025;
+            fx.alpha *= 0.96;
 
-      const sectionsHTML = page.sections
-        .map((sec) => {
-          if (sec.list) {
+            burstCtx.save();
+            burstCtx.translate(fx.x, fx.y);
+            burstCtx.rotate(fx.rotation);
+            burstCtx.globalAlpha = fx.alpha;
+
+            const grad = burstCtx.createLinearGradient(-fx.radius, -fx.radius, fx.radius, fx.radius);
+            grad.addColorStop(0, "#f472b6");
+            grad.addColorStop(1, "#38bdf8");
+            burstCtx.strokeStyle = grad;
+            burstCtx.lineWidth = 1.8;
+
+            burstCtx.beginPath();
+            burstCtx.arc(0, 0, fx.radius, 0, Math.PI * 2);
+            burstCtx.stroke();
+
+            burstCtx.beginPath();
+            burstCtx.arc(0, 0, fx.radius * 0.78, 0, Math.PI * 2);
+            burstCtx.stroke();
+
+            for (let t = 0; t < 2; t++) {
+              burstCtx.beginPath();
+              for (let k = 0; k < 3; k++) {
+                const a = (Math.PI * 2 * k) / 3 + (t * Math.PI) / 3;
+                const px = Math.cos(a) * fx.radius * 0.9;
+                const py = Math.sin(a) * fx.radius * 0.9;
+                if (k === 0) burstCtx.moveTo(px, py);
+                else burstCtx.lineTo(px, py);
+              }
+              burstCtx.closePath();
+              burstCtx.stroke();
+            }
+            burstCtx.restore();
+          } else if (fx.type === "spark") {
+            fx.x += fx.vx;
+            fx.y += fx.vy;
+            fx.vx *= 0.96;
+            fx.vy *= 0.96;
+            fx.alpha -= fx.decay;
+
+            burstCtx.save();
+            burstCtx.globalAlpha = Math.max(0, fx.alpha);
+            burstCtx.fillStyle = fx.color;
+            burstCtx.shadowBlur = 10;
+            burstCtx.shadowColor = fx.color;
+            burstCtx.beginPath();
+            burstCtx.arc(fx.x, fx.y, fx.size, 0, Math.PI * 2);
+            burstCtx.fill();
+            burstCtx.restore();
+          }
+        });
+      }
+
+      function openBookModal(bookIndex, memoryMode = false) {
+        isMemoryMode = memoryMode;
+        if (!memoryMode) {
+          currentState = STATE.READING;
+          floatingBookLabel.classList.remove("show");
+        }
+
+        audio.playBookOpen();
+        triggerMagicBurst();
+        renderBookPages(bookIndex, 0);
+
+        bookReaderModal.classList.remove("book-opened");
+        bookReaderModal.classList.add("active");
+        bookReaderModal.setAttribute("aria-hidden", "false");
+
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            bookReaderModal.classList.add("book-opened");
+          }, 80);
+        });
+      }
+
+      function renderBookPages(bookIdx, pageIdx) {
+        const book = BOOKS[bookIdx];
+        const page = book.pages[pageIdx];
+
+        let mediaHTML = "";
+        if (page.image) {
+          mediaHTML = `
+            <div class="artwork-frame">
+              <img src="${page.image}" alt="${page.heading}"
+                   onerror="this.parentElement.innerHTML='<div style=\\'padding:32px 16px;text-align:center;color:#93c5fd;font-size:13px;\\'>${page.heading}</div>'" />
+            </div>
+          `;
+        }
+
+        const tagsHTML = page.tags.map((t) => `<span class="pill-tag"># ${t}</span>`).join("");
+
+        pageLeft.innerHTML = `
+          <span class="chapter-badge">${book.chapterLabel}</span>
+          <h2 class="page-heading">${page.heading}</h2>
+          <p class="page-sub">${page.subtitle}</p>
+          ${mediaHTML}
+          <div class="pill-tags">${tagsHTML}</div>
+        `;
+
+        const sectionsHTML = page.sections
+          .map((sec) => {
+            if (sec.list) {
+              return `
+                <div class="content-block">
+                  <h3>${sec.title}</h3>
+                  <ul>${sec.list.map((li) => `<li>${li}</li>`).join("")}</ul>
+                </div>
+              `;
+            }
             return `
               <div class="content-block">
                 <h3>${sec.title}</h3>
-                <ul>${sec.list.map((li) => `<li>${li}</li>`).join("")}</ul>
+                <p>${sec.body}</p>
               </div>
             `;
-          }
-          return `
-            <div class="content-block">
-              <h3>${sec.title}</h3>
-              <p>${sec.body}</p>
-            </div>
-          `;
-        })
-        .join("");
+          })
+          .join("");
 
-      const linksHTML =
-        page.links && page.links.length > 0
-          ? `<div class="ext-links">
-              ${page.links
-                .map(
-                  (l) =>
-                    `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="ext-link-btn ${l.primary ? "" : "secondary"}">${l.label} ↗</a>`
-                )
-                .join("")}
-            </div>`
-          : "";
+        const linksHTML =
+          page.links && page.links.length > 0
+            ? `<div class="ext-links">
+                ${page.links
+                  .map(
+                    (l) =>
+                      `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="ext-link-btn ${l.primary ? "" : "secondary"}">${l.label} ↗</a>`
+                  )
+                  .join("")}
+              </div>`
+            : "";
 
-      const pagingHTML =
-        book.pages.length > 1
-          ? `<div class="inner-page-controls">
-              <button type="button" class="page-flip-btn" id="prev-inner-btn" ${pageIdx === 0 ? "disabled" : ""}>← 前のページ</button>
-              <span class="inner-page-indicator">${pageIdx + 1} / ${book.pages.length} ページ</span>
-              <button type="button" class="page-flip-btn" id="next-inner-btn" ${pageIdx === book.pages.length - 1 ? "disabled" : ""}>次のページ →</button>
-            </div>`
-          : "";
+        const pagingHTML =
+          book.pages.length > 1
+            ? `<div class="inner-page-controls">
+                <button type="button" class="page-flip-btn" id="prev-inner-btn" ${pageIdx === 0 ? "disabled" : ""}>← 前のページ</button>
+                <span class="inner-page-indicator">${pageIdx + 1} / ${book.pages.length} ページ</span>
+                <button type="button" class="page-flip-btn" id="next-inner-btn" ${pageIdx === book.pages.length - 1 ? "disabled" : ""}>次のページ →</button>
+              </div>`
+            : "";
 
-      pageRight.innerHTML = `${sectionsHTML}${linksHTML}${pagingHTML}`;
+        pageRight.innerHTML = `${sectionsHTML}${linksHTML}${pagingHTML}`;
 
-      const prevBtn = document.getElementById("prev-inner-btn");
-      const nextBtn = document.getElementById("next-inner-btn");
-      if (prevBtn) prevBtn.addEventListener("click", () => turnPage(bookIdx, pageIdx - 1));
-      if (nextBtn) nextBtn.addEventListener("click", () => turnPage(bookIdx, pageIdx + 1));
-    }
-
-    function turnPage(bookIdx, nextIdx) {
-      audio.playPageTurn();
-      pageLeft.classList.add("page-turning");
-      pageRight.classList.add("page-turning");
-      setTimeout(() => {
-        renderBookPages(bookIdx, nextIdx);
-        pageLeft.classList.remove("page-turning");
-        pageRight.classList.remove("page-turning");
-      }, 160);
-    }
-
-    function closeBookModal() {
-      audio.playPageTurn();
-      bookReaderModal.classList.remove("book-opened");
-      bookReaderModal.classList.remove("active");
-      bookReaderModal.setAttribute("aria-hidden", "true");
-
-      // 退館後の「記憶を思い出す」モードなら退館画面のまま留まる
-      if (isMemoryMode) {
-        isMemoryMode = false;
-        return;
+        const prevBtn = document.getElementById("prev-inner-btn");
+        const nextBtn = document.getElementById("next-inner-btn");
+        if (prevBtn) prevBtn.addEventListener("click", () => turnPage(bookIdx, pageIdx - 1));
+        if (nextBtn) nextBtn.addEventListener("click", () => turnPage(bookIdx, pageIdx + 1));
       }
 
-      // 次の本へ進むか、4冊すべて読み終えたら出口へ進む
-      if (currentBookIdx + 1 < BOOKS.length) {
-        startFairyFlight(currentBookIdx + 1);
-      } else {
-        currentBookIdx = BOOKS.length;
-        updateProgressHUD();
-        beginExitSequence();
+      function turnPage(bookIdx, nextIdx) {
+        audio.playPageTurn();
+        pageLeft.classList.add("page-turning");
+        pageRight.classList.add("page-turning");
+        setTimeout(() => {
+          renderBookPages(bookIdx, nextIdx);
+          pageLeft.classList.remove("page-turning");
+          pageRight.classList.remove("page-turning");
+        }, 160);
       }
-    }
 
-    closeBookBtn.addEventListener("click", closeBookModal);
-    readerBackdrop.addEventListener("click", closeBookModal);
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && bookReaderModal.classList.contains("active")) {
-        closeBookModal();
+      function closeBookModal() {
+        audio.playPageTurn();
+        bookReaderModal.classList.remove("book-opened");
+        bookReaderModal.classList.remove("active");
+        bookReaderModal.setAttribute("aria-hidden", "true");
+
+        if (isMemoryMode) {
+          isMemoryMode = false;
+          return;
+        }
+
+        if (currentBookIdx + 1 < BOOKS.length) {
+          startFairyFlight(currentBookIdx + 1);
+        } else {
+          currentBookIdx = BOOKS.length;
+          updateProgressHUD();
+          beginExitSequence();
+        }
       }
-    });
 
-    // =========================================================================
-    // 7. 4冊読了後の出口演出＆「記憶を思い出す」UI構築
-    // =========================================================================
-    function buildMemoryButtons() {
-      memoryGrid.innerHTML = BOOKS.map(
-        (b, idx) => `
-        <button type="button" class="memory-btn" data-mem-idx="${idx}">
-          <span class="memory-btn-sub">${b.chapterLabel}</span>
-          <span class="memory-btn-name">${b.title}</span>
-        </button>
-      `
-      ).join("");
-
-      memoryGrid.querySelectorAll(".memory-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.memIdx);
-          openBookModal(idx, true);
-        });
+      closeBookBtn.addEventListener("click", closeBookModal);
+      readerBackdrop.addEventListener("click", closeBookModal);
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && bookReaderModal.classList.contains("active")) {
+          closeBookModal();
+        }
       });
-    }
-    buildMemoryButtons();
 
-    function beginExitSequence() {
-      currentState = STATE.EXITING;
-      floatingBookLabel.classList.remove("show");
-      bottomGuide.textContent = "出口の扉へと進んでいます…";
-      targetCameraZ = -22;
-      audio.playExitComplete();
+      // =========================================================================
+      // 7. 4冊読了後の出口演出＆「記憶を思い出す」UI構築
+      // =========================================================================
+      function buildMemoryButtons() {
+        memoryGrid.innerHTML = BOOKS.map(
+          (b, idx) => `
+          <button type="button" class="memory-btn" data-mem-idx="${idx}">
+            <span class="memory-btn-sub">${b.chapterLabel}</span>
+            <span class="memory-btn-name">${b.title}</span>
+          </button>
+        `
+        ).join("");
 
-      setTimeout(() => {
-        currentState = STATE.EXITED;
-        libraryHud.classList.remove("visible");
-        exitScreen.classList.add("visible");
-      }, 1500);
-    }
-
-    document.getElementById("reenter-btn").addEventListener("click", () => {
-      exitScreen.classList.remove("visible");
-      libraryHud.classList.add("visible");
-      cameraZ = 8;
-      startFairyFlight(0);
-      audio.playDoorOpen();
-    });
-
-    // =========================================================================
-    // 8. 3D透視投影 魔法図書館キャンバス描画エンジン
-    // =========================================================================
-    const canvas = document.getElementById("library-canvas");
-    const ctx = canvas.getContext("2d");
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-
-    let mouseNorm = { x: 0, y: 0 };
-    let smoothCamOffset = { x: 0, y: 0 };
-    let pointerScreen = { x: -999, y: -999 };
-    let projectedBookBounds = { x: 0, y: 0, w: 0, h: 0 };
-
-    window.addEventListener("mousemove", (e) => {
-      pointerScreen.x = e.clientX;
-      pointerScreen.y = e.clientY;
-      mouseNorm.x = (e.clientX / window.innerWidth) * 2 - 1;
-      mouseNorm.y = (e.clientY / window.innerHeight) * 2 - 1;
-    });
-
-    canvas.addEventListener("click", (e) => {
-      if (currentState !== STATE.SPOTLIGHT) return;
-      const b = projectedBookBounds;
-      if (
-        e.clientX >= b.x - 24 &&
-        e.clientX <= b.x + b.w + 24 &&
-        e.clientY >= b.y - 24 &&
-        e.clientY <= b.y + b.h + 24
-      ) {
-        openBookModal(currentBookIdx, false);
-      }
-    });
-
-    // 3D空間座標をスクリーン座標へ投影するヘルパー
-    function project3D(x, y, z, camX, camY, camZ) {
-      const dz = z - camZ;
-      if (dz >= -0.2) return null;
-      const fov = Math.min(canvas.width, canvas.height) * 0.85;
-      const scale = fov / -dz;
-      return {
-        x: canvas.width * 0.5 + (x - camX) * scale,
-        y: canvas.height * 0.52 - (y - camY) * scale,
-        scale
-      };
-    }
-
-    // 図書館の背景蔵書データ（左右の巨大書架）
-    const shelfBooks = [];
-    for (let z = 6; z >= -46; z -= 1.3) {
-      [-1, 1].forEach((side) => {
-        for (let tier = 0; tier < 5; tier++) {
-          shelfBooks.push({
-            x: side * 7.6,
-            y: -2.2 + tier * 1.45,
-            z,
-            color: (tier + Math.abs(Math.round(z))) % 2 === 0 ? "#3b234a" : "#1c3354"
+        memoryGrid.querySelectorAll(".memory-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.memIdx);
+            openBookModal(idx, true);
           });
-        }
-      });
-    }
+        });
+      }
+      buildMemoryButtons();
 
-    let lastTimestamp = performance.now();
-    let elapsedTime = 0;
+      function beginExitSequence() {
+        currentState = STATE.EXITING;
+        floatingBookLabel.classList.remove("show");
+        bottomGuide.textContent = "出口の扉へと進んでいます…";
+        targetCameraZ = -22;
+        audio.playExitComplete();
 
-    function renderLoop(now) {
-      requestAnimationFrame(renderLoop);
-      const dt = Math.min((now - lastTimestamp) / 1000, 0.05);
-      lastTimestamp = now;
-      elapsedTime += dt;
-
-      const w = canvas.width;
-      const h = canvas.height;
-
-      // カメラZ位置の滑らかな前進
-      cameraZ += (targetCameraZ - cameraZ) * 0.04;
-
-      // ★ 本を読んでいる間（READING）および退館後（EXITED）は背景カメラを完全に固定する
-      const allowCameraLook =
-        currentState !== STATE.READING &&
-        currentState !== STATE.EXITED &&
-        currentState !== STATE.TITLE;
-
-      if (allowCameraLook) {
-        smoothCamOffset.x += (mouseNorm.x * 0.55 - smoothCamOffset.x) * 0.05;
-        smoothCamOffset.y += (-mouseNorm.y * 0.3 - smoothCamOffset.y) * 0.05;
+        setTimeout(() => {
+          currentState = STATE.EXITED;
+          libraryHud.classList.remove("visible");
+          exitScreen.classList.add("visible");
+        }, 1500);
       }
 
-      const camX = smoothCamOffset.x;
-      const camY = 0.6 + smoothCamOffset.y;
-
-      // 背景の夜空・深い紺〜紫のグラデーション
-      const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-      bgGrad.addColorStop(0, "#050711");
-      bgGrad.addColorStop(0.55, "#0b1024");
-      bgGrad.addColorStop(1, "#070914");
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      // スポットライト点灯時のみ館内の可視度が少し上がる（飛行中は暗闇を保つ）
-      const roomLight =
-        currentState === STATE.EXITING || currentState === STATE.EXITED
-          ? 0.35
-          : 0.07 + spotlightIntensity * 0.24;
-
-      // 奥行きのある大聖堂アーチ柱＆左右の書架描画
-      for (let z = 6; z >= -46; z -= 4) {
-        const pLeftBottom = project3D(-8.2, -3.2, z, camX, camY, cameraZ);
-        const pLeftTop = project3D(-8.2, 6.2, z, camX, camY, cameraZ);
-        const pRightBottom = project3D(8.2, -3.2, z, camX, camY, cameraZ);
-        const pRightTop = project3D(8.2, 6.2, z, camX, camY, cameraZ);
-
-        if (!pLeftBottom || !pRightBottom) continue;
-
-        const distAlpha = Math.max(0, Math.min(1, (48 + (z - cameraZ)) / 48)) * roomLight;
-        ctx.strokeStyle = `rgba(180, 198, 235, ${distAlpha})`;
-        ctx.lineWidth = Math.max(1, pLeftBottom.scale * 0.14);
-
-        // 左右の石柱
-        ctx.beginPath();
-        ctx.moveTo(pLeftBottom.x, pLeftBottom.y);
-        ctx.lineTo(pLeftTop.x, pLeftTop.y);
-        ctx.moveTo(pRightBottom.x, pRightBottom.y);
-        ctx.lineTo(pRightTop.x, pRightTop.y);
-        ctx.stroke();
-
-        // 天井ゴシックアーチ
-        ctx.beginPath();
-        ctx.moveTo(pLeftTop.x, pLeftTop.y);
-        ctx.quadraticCurveTo(
-          (pLeftTop.x + pRightTop.x) * 0.5,
-          pLeftTop.y - (pRightTop.x - pLeftTop.x) * 0.28,
-          pRightTop.x,
-          pRightTop.y
-        );
-        ctx.stroke();
-      }
-
-      // 背景の本棚の蔵書群
-      shelfBooks.forEach((sb) => {
-        const p = project3D(sb.x, sb.y, sb.z, camX, camY, cameraZ);
-        if (!p) return;
-        const distFade = Math.max(0, Math.min(1, (45 + (sb.z - cameraZ)) / 45));
-        const alpha = distFade * roomLight * 1.4;
-        if (alpha <= 0.01) return;
-
-        const bw = p.scale * 0.32;
-        const bh = p.scale * 1.05;
-        ctx.save();
-        ctx.globalAlpha = Math.min(0.85, alpha);
-        ctx.fillStyle = sb.color;
-        ctx.fillRect(p.x - bw * 0.5, p.y - bh * 0.5, bw, bh);
-        ctx.strokeStyle = "rgba(244, 114, 182, 0.35)";
-        ctx.lineWidth = 0.8;
-        ctx.strokeRect(p.x - bw * 0.5, p.y - bh * 0.5, bw, bh);
-        ctx.restore();
+      document.getElementById("reenter-btn").addEventListener("click", () => {
+        exitScreen.classList.remove("visible");
+        libraryHud.classList.add("visible");
+        cameraZ = 8;
+        startFairyFlight(0);
+        audio.playDoorOpen();
       });
 
-      // 最奥の出口の魔法扉（4冊読了後にピンク×水色に輝き開く）
-      const exitZ = -34;
-      const pExit = project3D(0, 0.8, exitZ, camX, camY, cameraZ);
-      if (pExit) {
-        if (currentState === STATE.EXITING || currentState === STATE.EXITED) {
-          exitDoorGlow += (1 - exitDoorGlow) * 0.05;
+      // =========================================================================
+      // 8. 3D透視投影 魔法図書館キャンバス描画エンジン
+      // =========================================================================
+      const canvas = document.getElementById("library-canvas");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      let mouseNorm = { x: 0, y: 0 };
+      let smoothCamOffset = { x: 0, y: 0 };
+      let pointerScreen = { x: -999, y: -999 };
+      let projectedBookBounds = { x: 0, y: 0, w: 0, h: 0 };
+
+      window.addEventListener("mousemove", (e) => {
+        pointerScreen.x = e.clientX;
+        pointerScreen.y = e.clientY;
+        mouseNorm.x = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseNorm.y = (e.clientY / window.innerHeight) * 2 - 1;
+      });
+
+      canvas.addEventListener("click", (e) => {
+        if (currentState !== STATE.SPOTLIGHT) return;
+        const b = projectedBookBounds;
+        if (
+          e.clientX >= b.x - 24 &&
+          e.clientX <= b.x + b.w + 24 &&
+          e.clientY >= b.y - 24 &&
+          e.clientY <= b.y + b.h + 24
+        ) {
+          openBookModal(currentBookIdx, false);
         }
-        const doorW = pExit.scale * 4.4;
-        const doorH = pExit.scale * 6.8;
-        const glowAlpha = 0.12 + exitDoorGlow * 0.85;
+      });
 
-        const exitGrad = ctx.createRadialGradient(
-          pExit.x, pExit.y, doorW * 0.05,
-          pExit.x, pExit.y, doorW * 1.1
-        );
-        exitGrad.addColorStop(0, `rgba(255, 255, 255, ${glowAlpha})`);
-        exitGrad.addColorStop(0.45, `rgba(56, 189, 248, ${glowAlpha * 0.75})`);
-        exitGrad.addColorStop(0.8, `rgba(244, 114, 182, ${glowAlpha * 0.45})`);
-        exitGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
-
-        ctx.fillStyle = exitGrad;
-        ctx.beginPath();
-        ctx.arc(pExit.x, pExit.y, doorW * 1.1, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = `rgba(244, 114, 182, ${0.25 + exitDoorGlow * 0.7})`;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(pExit.x - doorW * 0.5, pExit.y - doorH * 0.5, doorW, doorH);
+      function project3D(x, y, z, camX, camY, camZ) {
+        const dz = z - camZ;
+        if (dz >= -0.2) return null;
+        const fov = Math.min(canvas.width, canvas.height) * 0.85;
+        const scale = fov / -dz;
+        return {
+          x: canvas.width * 0.5 + (x - camX) * scale,
+          y: canvas.height * 0.52 - (y - camY) * scale,
+          scale
+        };
       }
 
-      // =====================================================================
-      // 妖精の飛行軌道＆トレイル、到着瞬間のスポットライト点灯
-      // =====================================================================
-      if (currentBookIdx < BOOKS.length && currentState !== STATE.TITLE) {
-        const destZ = cameraZ - 4.4;
-        const destX = 0;
-        const destY = 0.25;
+      const shelfBooks = [];
+      for (let z = 6; z >= -46; z -= 1.3) {
+        [-1, 1].forEach((side) => {
+          for (let tier = 0; tier < 5; tier++) {
+            shelfBooks.push({
+              x: side * 7.6,
+              y: -2.2 + tier * 1.45,
+              z,
+              color: (tier + Math.abs(Math.round(z))) % 2 === 0 ? "#3b234a" : "#1c3354"
+            });
+          }
+        });
+      }
 
-        if (currentState === STATE.FLYING) {
-          flyProgress += dt * 0.46; // 約2.2秒かけて上下左右に舞いながら中央へ
-          const t = Math.min(1, flyProgress);
-          const ease = 1 - Math.pow(1 - t, 3);
+      let lastTimestamp = performance.now();
+      let elapsedTime = 0;
 
-          // 妖精のように上下左右に大きく弧を描く軌道
-          const startSide = currentBookIdx % 2 === 0 ? -1 : 1;
-          const waveX = Math.sin(t * Math.PI * 2.5) * (1 - ease) * 4.2 * startSide;
-          const waveY = Math.sin(t * Math.PI * 3.0) * (1 - ease) * 2.1 + (1 - ease) * 1.4;
+      function renderLoop(now) {
+        requestAnimationFrame(renderLoop);
+        const dt = Math.min((now - lastTimestamp) / 1000, 0.05);
+        lastTimestamp = now;
+        elapsedTime += dt;
 
-          bookPos.x = destX + waveX;
-          bookPos.y = destY + waveY;
-          bookPos.z = destZ - (1 - ease) * 11.0;
-          bookRotY = (1 - ease) * Math.PI * 2 * startSide;
+        const w = canvas.width;
+        const h = canvas.height;
 
-          // 妖精の光のトレイル座標を記録
-          const pNow = project3D(bookPos.x, bookPos.y, bookPos.z, camX, camY, cameraZ);
-          if (pNow) {
-            fairyTrail.push({ x: pNow.x, y: pNow.y, life: 1.0 });
-            for (let s = 0; s < 2; s++) {
-              fairySparks.push({
-                x: pNow.x + (Math.random() - 0.5) * 14,
-                y: pNow.y + (Math.random() - 0.5) * 14,
-                vx: (Math.random() - 0.5) * 1.2,
-                vy: (Math.random() - 0.5) * 1.2 - 0.4,
-                size: 1.5 + Math.random() * 2.2,
-                life: 1.0,
-                color: Math.random() > 0.5 ? "#f472b6" : "#38bdf8"
-              });
+        cameraZ += (targetCameraZ - cameraZ) * 0.04;
+
+        const allowCameraLook =
+          currentState !== STATE.READING &&
+          currentState !== STATE.EXITED &&
+          currentState !== STATE.TITLE;
+
+        if (allowCameraLook) {
+          smoothCamOffset.x += (mouseNorm.x * 0.55 - smoothCamOffset.x) * 0.05;
+          smoothCamOffset.y += (-mouseNorm.y * 0.3 - smoothCamOffset.y) * 0.05;
+        }
+
+        const camX = smoothCamOffset.x;
+        const camY = 0.6 + smoothCamOffset.y;
+
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+        bgGrad.addColorStop(0, "#050711");
+        bgGrad.addColorStop(0.55, "#0b1024");
+        bgGrad.addColorStop(1, "#070914");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        const roomLight =
+          currentState === STATE.EXITING || currentState === STATE.EXITED
+            ? 0.35
+            : 0.07 + spotlightIntensity * 0.24;
+
+        for (let z = 6; z >= -46; z -= 4) {
+          const pLeftBottom = project3D(-8.2, -3.2, z, camX, camY, cameraZ);
+          const pLeftTop = project3D(-8.2, 6.2, z, camX, camY, cameraZ);
+          const pRightBottom = project3D(8.2, -3.2, z, camX, camY, cameraZ);
+          const pRightTop = project3D(8.2, 6.2, z, camX, camY, cameraZ);
+
+          if (!pLeftBottom || !pRightBottom) continue;
+
+          const distAlpha = Math.max(0, Math.min(1, (48 + (z - cameraZ)) / 48)) * roomLight;
+          ctx.strokeStyle = `rgba(180, 198, 235, ${distAlpha})`;
+          ctx.lineWidth = Math.max(1, pLeftBottom.scale * 0.14);
+
+          ctx.beginPath();
+          ctx.moveTo(pLeftBottom.x, pLeftBottom.y);
+          ctx.lineTo(pLeftTop.x, pLeftTop.y);
+          ctx.moveTo(pRightBottom.x, pRightBottom.y);
+          ctx.lineTo(pRightTop.x, pRightTop.y);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(pLeftTop.x, pLeftTop.y);
+          ctx.quadraticCurveTo(
+            (pLeftTop.x + pRightTop.x) * 0.5,
+            pLeftTop.y - (pRightTop.x - pLeftTop.x) * 0.28,
+            pRightTop.x,
+            pRightTop.y
+          );
+          ctx.stroke();
+        }
+
+        shelfBooks.forEach((sb) => {
+          const p = project3D(sb.x, sb.y, sb.z, camX, camY, cameraZ);
+          if (!p) return;
+          const distFade = Math.max(0, Math.min(1, (45 + (sb.z - cameraZ)) / 45));
+          const alpha = distFade * roomLight * 1.4;
+          if (alpha <= 0.01) return;
+
+          const bw = p.scale * 0.32;
+          const bh = p.scale * 1.05;
+          ctx.save();
+          ctx.globalAlpha = Math.min(0.85, alpha);
+          ctx.fillStyle = sb.color;
+          ctx.fillRect(p.x - bw * 0.5, p.y - bh * 0.5, bw, bh);
+          ctx.strokeStyle = "rgba(244, 114, 182, 0.35)";
+          ctx.lineWidth = 0.8;
+          ctx.strokeRect(p.x - bw * 0.5, p.y - bh * 0.5, bw, bh);
+          ctx.restore();
+        });
+
+        const exitZ = -34;
+        const pExit = project3D(0, 0.8, exitZ, camX, camY, cameraZ);
+        if (pExit) {
+          if (currentState === STATE.EXITING || currentState === STATE.EXITED) {
+            exitDoorGlow += (1 - exitDoorGlow) * 0.05;
+          }
+          const doorW = pExit.scale * 4.4;
+          const doorH = pExit.scale * 6.8;
+          const glowAlpha = 0.12 + exitDoorGlow * 0.85;
+
+          const exitGrad = ctx.createRadialGradient(
+            pExit.x, pExit.y, doorW * 0.05,
+            pExit.x, pExit.y, doorW * 1.1
+          );
+          exitGrad.addColorStop(0, `rgba(255, 255, 255, ${glowAlpha})`);
+          exitGrad.addColorStop(0.45, `rgba(56, 189, 248, ${glowAlpha * 0.75})`);
+          exitGrad.addColorStop(0.8, `rgba(244, 114, 182, ${glowAlpha * 0.45})`);
+          exitGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+          ctx.fillStyle = exitGrad;
+          ctx.beginPath();
+          ctx.arc(pExit.x, pExit.y, doorW * 1.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = `rgba(244, 114, 182, ${0.25 + exitDoorGlow * 0.7})`;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(pExit.x - doorW * 0.5, pExit.y - doorH * 0.5, doorW, doorH);
+        }
+
+        if (currentBookIdx < BOOKS.length && currentState !== STATE.TITLE) {
+          const destZ = cameraZ - 4.4;
+          const destX = 0;
+          const destY = 0.25;
+
+          if (currentState === STATE.FLYING) {
+            flyProgress += dt * 0.46;
+            const t = Math.min(1, flyProgress);
+            const ease = 1 - Math.pow(1 - t, 3);
+
+            const startSide = currentBookIdx % 2 === 0 ? -1 : 1;
+            const waveX = Math.sin(t * Math.PI * 2.5) * (1 - ease) * 4.2 * startSide;
+            const waveY = Math.sin(t * Math.PI * 3.0) * (1 - ease) * 2.1 + (1 - ease) * 1.4;
+
+            bookPos.x = destX + waveX;
+            bookPos.y = destY + waveY;
+            bookPos.z = destZ - (1 - ease) * 11.0;
+            bookRotY = (1 - ease) * Math.PI * 2 * startSide;
+
+            const pNow = project3D(bookPos.x, bookPos.y, bookPos.z, camX, camY, cameraZ);
+            if (pNow) {
+              fairyTrail.push({ x: pNow.x, y: pNow.y, life: 1.0 });
+              for (let s = 0; s < 2; s++) {
+                fairySparks.push({
+                  x: pNow.x + (Math.random() - 0.5) * 14,
+                  y: pNow.y + (Math.random() - 0.5) * 14,
+                  vx: (Math.random() - 0.5) * 1.2,
+                  vy: (Math.random() - 0.5) * 1.2 - 0.4,
+                  size: 1.5 + Math.random() * 2.2,
+                  life: 1.0,
+                  color: Math.random() > 0.5 ? "#f472b6" : "#38bdf8"
+                });
+              }
+            }
+
+            if (t >= 1) {
+              currentState = STATE.SPOTLIGHT;
+              audio.playSpotlightArrive();
+              const activeBook = BOOKS[currentBookIdx];
+              labelChapter.textContent = activeBook.chapterLabel;
+              labelTitle.textContent = activeBook.title;
+              floatingBookLabel.classList.add("show");
+              bottomGuide.textContent = "スポットライトが当たっている本をクリックして開く";
+            }
+          } else if (currentState === STATE.SPOTLIGHT || currentState === STATE.READING) {
+            spotlightIntensity += (1 - spotlightIntensity) * 0.08;
+            bookPos.x = destX;
+            bookPos.y = destY + Math.sin(elapsedTime * 2.2) * 0.08;
+            bookPos.z = destZ;
+            bookRotY = Math.sin(elapsedTime * 1.1) * 0.14;
+          }
+
+          fairyTrail = fairyTrail.filter((pt) => pt.life > 0.02);
+          if (fairyTrail.length > 1) {
+            for (let i = 1; i < fairyTrail.length; i++) {
+              const p0 = fairyTrail[i - 1];
+              const p1 = fairyTrail[i];
+              ctx.save();
+              ctx.strokeStyle = i % 2 === 0
+                ? `rgba(244, 114, 182, ${p1.life * 0.75})`
+                : `rgba(56, 189, 248, ${p1.life * 0.75})`;
+              ctx.lineWidth = p1.life * 6;
+              ctx.lineCap = "round";
+              ctx.shadowBlur = 14;
+              ctx.shadowColor = "#f472b6";
+              ctx.beginPath();
+              ctx.moveTo(p0.x, p0.y);
+              ctx.lineTo(p1.x, p1.y);
+              ctx.stroke();
+              ctx.restore();
             }
           }
+          fairyTrail.forEach((pt) => (pt.life -= dt * 1.4));
 
-          // 中央に到達した瞬間にスポットライトを点灯し、本の上部タイトルを表示
-          if (t >= 1) {
-            currentState = STATE.SPOTLIGHT;
-            audio.playSpotlightArrive();
-            const activeBook = BOOKS[currentBookIdx];
-            labelChapter.textContent = activeBook.chapterLabel;
-            labelTitle.textContent = activeBook.title;
-            floatingBookLabel.classList.add("show");
-            bottomGuide.textContent = "スポットライトが当たっている本をクリックして開く";
-          }
-        } else if (currentState === STATE.SPOTLIGHT || currentState === STATE.READING) {
-          spotlightIntensity += (1 - spotlightIntensity) * 0.08;
-          bookPos.x = destX;
-          bookPos.y = destY + Math.sin(elapsedTime * 2.2) * 0.08;
-          bookPos.z = destZ;
-          bookRotY = Math.sin(elapsedTime * 1.1) * 0.14;
-        }
-
-        // トレイル（妖精の光の軌跡リボン）描画
-        fairyTrail = fairyTrail.filter((pt) => pt.life > 0.02);
-        if (fairyTrail.length > 1) {
-          for (let i = 1; i < fairyTrail.length; i++) {
-            const p0 = fairyTrail[i - 1];
-            const p1 = fairyTrail[i];
+          fairySparks = fairySparks.filter((sp) => sp.life > 0.02);
+          fairySparks.forEach((sp) => {
+            sp.x += sp.vx;
+            sp.y += sp.vy;
+            sp.life -= dt * 1.5;
             ctx.save();
-            ctx.strokeStyle = i % 2 === 0
-              ? `rgba(244, 114, 182, ${p1.life * 0.75})`
-              : `rgba(56, 189, 248, ${p1.life * 0.75})`;
-            ctx.lineWidth = p1.life * 6;
-            ctx.lineCap = "round";
-            ctx.shadowBlur = 14;
-            ctx.shadowColor = "#f472b6";
+            ctx.globalAlpha = Math.max(0, sp.life);
+            ctx.fillStyle = sp.color;
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = sp.color;
             ctx.beginPath();
-            ctx.moveTo(p0.x, p0.y);
-            ctx.lineTo(p1.x, p1.y);
-            ctx.stroke();
-            ctx.restore();
-          }
-        }
-        fairyTrail.forEach((pt) => (pt.life -= dt * 1.4));
-
-        // 妖精のキラキラ星屑描画
-        fairySparks = fairySparks.filter((sp) => sp.life > 0.02);
-        fairySparks.forEach((sp) => {
-          sp.x += sp.vx;
-          sp.y += sp.vy;
-          sp.life -= dt * 1.5;
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, sp.life);
-          ctx.fillStyle = sp.color;
-          ctx.shadowBlur = 8;
-          ctx.shadowColor = sp.color;
-          ctx.beginPath();
-          ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        });
-
-        // スポットライトの光錐＆床の光の輪（到着後に劇的に点灯）
-        const pBook = project3D(bookPos.x, bookPos.y, bookPos.z, camX, camY, cameraZ);
-        if (pBook) {
-          if (spotlightIntensity > 0.01) {
-            const beamTopW = pBook.scale * 0.55;
-            const beamBotW = pBook.scale * 2.5;
-            const beamGrad = ctx.createLinearGradient(pBook.x, 0, pBook.x, pBook.y + pBook.scale * 1.8);
-            beamGrad.addColorStop(0, `rgba(255, 255, 255, ${spotlightIntensity * 0.34})`);
-            beamGrad.addColorStop(0.55, `rgba(56, 189, 248, ${spotlightIntensity * 0.16})`);
-            beamGrad.addColorStop(0.85, `rgba(244, 114, 182, ${spotlightIntensity * 0.1})`);
-            beamGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
-
-            ctx.save();
-            ctx.fillStyle = beamGrad;
-            ctx.beginPath();
-            ctx.moveTo(pBook.x - beamTopW, 0);
-            ctx.lineTo(pBook.x + beamTopW, 0);
-            ctx.lineTo(pBook.x + beamBotW, pBook.y + pBook.scale * 1.8);
-            ctx.lineTo(pBook.x - beamBotW, pBook.y + pBook.scale * 1.8);
-            ctx.closePath();
+            ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
+          });
 
-            // 足元の魔法陣リング
-            const ringY = pBook.y + pBook.scale * 1.15;
-            const ringRx = pBook.scale * 1.15;
-            const ringRy = ringRx * 0.28;
+          const pBook = project3D(bookPos.x, bookPos.y, bookPos.z, camX, camY, cameraZ);
+          if (pBook) {
+            if (spotlightIntensity > 0.01) {
+              const beamTopW = pBook.scale * 0.55;
+              const beamBotW = pBook.scale * 2.5;
+              const beamGrad = ctx.createLinearGradient(pBook.x, 0, pBook.x, pBook.y + pBook.scale * 1.8);
+              beamGrad.addColorStop(0, `rgba(255, 255, 255, ${spotlightIntensity * 0.34})`);
+              beamGrad.addColorStop(0.55, `rgba(56, 189, 248, ${spotlightIntensity * 0.16})`);
+              beamGrad.addColorStop(0.85, `rgba(244, 114, 182, ${spotlightIntensity * 0.1})`);
+              beamGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+              ctx.save();
+              ctx.fillStyle = beamGrad;
+              ctx.beginPath();
+              ctx.moveTo(pBook.x - beamTopW, 0);
+              ctx.lineTo(pBook.x + beamTopW, 0);
+              ctx.lineTo(pBook.x + beamBotW, pBook.y + pBook.scale * 1.8);
+              ctx.lineTo(pBook.x - beamBotW, pBook.y + pBook.scale * 1.8);
+              ctx.closePath();
+              ctx.fill();
+              ctx.restore();
+
+              const ringY = pBook.y + pBook.scale * 1.15;
+              const ringRx = pBook.scale * 1.15;
+              const ringRy = ringRx * 0.28;
+              ctx.save();
+              ctx.strokeStyle = `rgba(56, 189, 248, ${spotlightIntensity * 0.7})`;
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.ellipse(pBook.x, ringY, ringRx, ringRy, 0, 0, Math.PI * 2);
+              ctx.stroke();
+
+              ctx.strokeStyle = `rgba(244, 114, 182, ${spotlightIntensity * 0.6})`;
+              ctx.beginPath();
+              ctx.ellipse(pBook.x, ringY, ringRx * 0.75, ringRy * 0.75, 0, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            const bookW = pBook.scale * 1.15 * Math.max(0.35, Math.abs(Math.cos(bookRotY)));
+            const bookH = pBook.scale * 1.56;
+            const spineThick = pBook.scale * 0.18;
+
+            const bx = pBook.x - bookW * 0.5;
+            const by = pBook.y - bookH * 0.5;
+            projectedBookBounds = { x: bx, y: by, w: bookW, h: bookH };
+
+            const isHoverNow =
+              currentState === STATE.SPOTLIGHT &&
+              pointerScreen.x >= bx - 20 &&
+              pointerScreen.x <= bx + bookW + 20 &&
+              pointerScreen.y >= by - 20 &&
+              pointerScreen.y <= by + bookH + 20;
+
+            if (isHoverNow !== bookHover) {
+              bookHover = isHoverNow;
+              document.body.style.cursor = bookHover ? "pointer" : "default";
+            }
+
+            const activeBook = BOOKS[currentBookIdx];
             ctx.save();
-            ctx.strokeStyle = `rgba(56, 189, 248, ${spotlightIntensity * 0.7})`;
-            ctx.lineWidth = 1.6;
-            ctx.beginPath();
-            ctx.ellipse(pBook.x, ringY, ringRx, ringRy, 0, 0, Math.PI * 2);
-            ctx.stroke();
+            ctx.shadowBlur = bookHover ? 36 : 22;
+            ctx.shadowColor = bookHover ? "#f472b6" : "#38bdf8";
 
-            ctx.strokeStyle = `rgba(244, 114, 182, ${spotlightIntensity * 0.6})`;
-            ctx.beginPath();
-            ctx.ellipse(pBook.x, ringY, ringRx * 0.75, ringRy * 0.75, 0, 0, Math.PI * 2);
-            ctx.stroke();
+            ctx.fillStyle = "#f1f5f9";
+            ctx.fillRect(bx + spineThick * 0.4, by + 3, bookW, bookH - 6);
+
+            const coverGrad = ctx.createLinearGradient(bx, by, bx + bookW, by + bookH);
+            coverGrad.addColorStop(0, activeBook.coverColor);
+            coverGrad.addColorStop(1, "#161b33");
+            ctx.fillStyle = coverGrad;
+            ctx.fillRect(bx, by, bookW, bookH);
+
+            ctx.strokeStyle = "rgba(244, 114, 182, 0.85)";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(bx + 7, by + 7, Math.max(4, bookW - 14), Math.max(4, bookH - 14));
+
+            if (bookW > 26) {
+              ctx.strokeStyle = "rgba(56, 189, 248, 0.85)";
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.arc(pBook.x, pBook.y, Math.min(bookW, bookH) * 0.24, 0, Math.PI * 2);
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.arc(pBook.x, pBook.y, Math.min(bookW, bookH) * 0.14, 0, Math.PI * 2);
+              ctx.stroke();
+            }
             ctx.restore();
           }
-
-          // 本の3D立体描画（★本自体には文字を描画しない）
-          const bookW = pBook.scale * 1.15 * Math.max(0.35, Math.abs(Math.cos(bookRotY)));
-          const bookH = pBook.scale * 1.56;
-          const spineThick = pBook.scale * 0.18;
-
-          const bx = pBook.x - bookW * 0.5;
-          const by = pBook.y - bookH * 0.5;
-          projectedBookBounds = { x: bx, y: by, w: bookW, h: bookH };
-
-          // ホバー判定
-          const isHoverNow =
-            currentState === STATE.SPOTLIGHT &&
-            pointerScreen.x >= bx - 20 &&
-            pointerScreen.x <= bx + bookW + 20 &&
-            pointerScreen.y >= by - 20 &&
-            pointerScreen.y <= by + bookH + 20;
-
-          if (isHoverNow !== bookHover) {
-            bookHover = isHoverNow;
-            document.body.style.cursor = bookHover ? "pointer" : "default";
-          }
-
-          const activeBook = BOOKS[currentBookIdx];
-          ctx.save();
-          // 本の周囲の淡いオーラ
-          ctx.shadowBlur = bookHover ? 36 : 22;
-          ctx.shadowColor = bookHover ? "#f472b6" : "#38bdf8";
-
-          // ページの束（小口）
-          ctx.fillStyle = "#f1f5f9";
-          ctx.fillRect(bx + spineThick * 0.4, by + 3, bookW, bookH - 6);
-
-          // 表紙カバー（無地の装飾装丁・文字なし）
-          const coverGrad = ctx.createLinearGradient(bx, by, bx + bookW, by + bookH);
-          coverGrad.addColorStop(0, activeBook.coverColor);
-          coverGrad.addColorStop(1, "#161b33");
-          ctx.fillStyle = coverGrad;
-          ctx.fillRect(bx, by, bookW, bookH);
-
-          // 金・ピンク・水色の装飾枠線と中央紋章（文字なし）
-          ctx.strokeStyle = "rgba(244, 114, 182, 0.85)";
-          ctx.lineWidth = 2;
-          ctx.strokeRect(bx + 7, by + 7, Math.max(4, bookW - 14), Math.max(4, bookH - 14));
-
-          if (bookW > 26) {
-            ctx.strokeStyle = "rgba(56, 189, 248, 0.85)";
-            ctx.lineWidth = 1.4;
-            ctx.beginPath();
-            ctx.arc(pBook.x, pBook.y, Math.min(bookW, bookH) * 0.24, 0, Math.PI * 2);
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.arc(pBook.x, pBook.y, Math.min(bookW, bookH) * 0.14, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-          ctx.restore();
         }
+
+        drawBurstEffects();
       }
 
-      drawBurstEffects();
-    }
-
-    requestAnimationFrame(renderLoop);
+      requestAnimationFrame(renderLoop);
+    });
   </script>
 </body>
 </html>
