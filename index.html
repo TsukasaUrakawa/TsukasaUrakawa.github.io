@@ -937,81 +937,89 @@
     ];
 
     const BOOKS = [
-      {
+{
         id: "works",
-        stepLabel: "第一の魔導書（1 / 4）",
         title: "制作ゲーム作品集",
-        glowHex: "#ff7eb3",
-        nextGuide: "本を閉じると、次の書架へ進み「自己紹介」の魔導書が舞い降りてきます。",
+        subtitle: "これまで手がけたゲーム作品（3作品）",
+        coverColor: "#4a2545",
+        accentColor: "#f472b6",
         pages: [
           {
+            chapter: "作品 1 / 3",
             heading: "CubeMaze",
-            subtitle: "空間のつながりを読み解く立体迷路ゲーム",
+            subtitle: "コントローラーのジャイロ機能で3Dの迷路を傾ける空間パズル",
             image: "cubemaze-title.png",
-            fallback: "CubeMaze — 立体迷路ゲーム",
-            tags: ["ゲームプログラミング", "3D空間ロジック", "ステージ設計"],
+            tags: ["Unity", "C#", "ジャイロ操作", "クォータニオン"],
             sections: [
               {
-                title: "作品の概要",
-                body: "立体構造の迷路を攻略するパズル・アクションゲームです。視点や空間のつながりを直感的に把握しながらゴールを目指します。（※文章は後ほどご自身の言葉に調整できます）"
+                title: "どんなゲーム？",
+                body: "コントローラーのジャイロ機能を利用して3Dの迷路そのものを傾け、球を転がしてゴールまで運ぶゲームです。これまでの作品はAIの力も借りながら制作してきましたが、基礎力がだいぶついてきた現在は、AIをなるべく使わずにコーディングする技術を養っています。"
               },
               {
-                title: "工夫したポイント",
+                title: "工夫した点",
                 list: [
-                  "迷いすぎず達成感を味わえるルート設計と空間構成",
-                  "カメラの動きと操作の反応速度を丁寧に調整した快適な遊び心地",
-                  "タイトル画面からゲーム本編へ自然につながる演出"
+                  "迷路をジャイロで動かす際にクォータニオンを使いました",
+                  "最初はY軸の傾きも反映させていたせいで、沢山傾けると段々迷路がずれていく現象が起きました",
+                  "解決するためにY軸のみを除外したクォータニオンで傾ける仕様に変更し、ズレのない操作感を実現しました"
                 ]
               }
             ],
             links: [
-              { label: "GitHub でコードを見る", url: "https://github.com/TsukasaUrakawa", primary: true }
+              { label: "プレイ動画を見る (YouTube)", url: "https://youtu.be/-sXhO8FJoLk", primary: true },
+              { label: "ソースコードを見る (GitHub)", url: "https://github.com/TsukasaUrakawa/CubeMaze", primary: false }
             ]
           },
           {
+            chapter: "作品 2 / 3",
             heading: "BubblePop",
-            subtitle: "弾ける爽快感を追求したアクションゲーム",
+            subtitle: "2日間のインターンで挑んだAndroid向けハイスコアパズル",
             image: "bubblepop-feature.png",
-            fallback: "BubblePop — 爽快ポップアクション",
-            tags: ["手触り演出", "当たり判定・物理", "画面アニメーション"],
+            tags: ["Unity", "Android", "2日間インターン", "バイブコーディング"],
             sections: [
               {
-                title: "作品の概要",
-                body: "泡が弾ける心地よい手触りをテーマに制作したカジュアルゲームです。短い時間でもつい何度も遊びたくなるテンポ感を大切にしました。"
+                title: "どんなゲーム？",
+                body: "Android向けに開発した、2日間のインターンシップで作成したハイスコアを目指すパズルゲームです。"
               },
               {
-                title: "工夫したポイント",
+                title: "工夫した点・開発エピソード",
                 list: [
-                  "光の粒・拡大縮小の動きを組み合わせた気持ちいい反応演出",
-                  "たくさんの泡が同時に動いても軽快に動作する処理の工夫",
-                  "ひと目でルールが伝わる色使いと画面構成"
+                  "短い期間の中でAIをフル活用したバイブコーディングで制作しました",
+                  "初めての経験でうまくいかないことばかりで、1日目でロジックとゲームの大部分を完成させなければならなかったのですが、当日の時間内では終わらず夜鍋して終わらせました",
+                  "この経験が「AIをうまく活用しよう」と思った大きなきっかけになりました"
                 ]
               }
             ],
             links: [
-              { label: "GitHub でコードを見る", url: "https://github.com/TsukasaUrakawa", primary: true }
+              { label: "ソースコードを見る (GitHub)", url: "https://github.com/TsukasaUrakawa/BubblePop", primary: true }
             ]
           },
           {
+            chapter: "作品 3 / 3",
             heading: "Shelf Care",
-            subtitle: "棚を美しく整える心地よさを味わう整理パズル",
+            subtitle: "人生で初めて自分で企画し、手触りを追求したパズルゲーム",
             image: "shelf-care-gameplay.png",
-            fallback: "Shelf Care — 整理パズルゲーム",
-            tags: ["パズル仕組み", "操作感の工夫", "状態管理"],
+            tags: ["Unity", "初企画作品", "UI・視認性改善", "UnityRoom公開中"],
             sections: [
               {
-                title: "作品の概要",
-                body: "散らかった棚のアイテムをルールに沿って整頓していくパズルゲームです。この魔法図書館の着想元にもなった作品です。"
+                title: "どんなゲーム？",
+                body: "人生で初めて自分で企画して、AIを活用しながら制作した作品です。沢山修正を重ねて今の形になりました。ブラウザからそのまま遊べます。"
               },
               {
-                title: "工夫したポイント",
+                title: "工夫した点",
                 list: [
-                  "アイテムを動かしたときに気持ちよく棚へ収まる吸着アニメーション",
-                  "配置の状態を正確に判定するシンプルなデータ構造",
-                  "落ち着いた空気の中でじっくり遊べる画面デザイン"
+                  "最初は幾何学模様のつなぎ目が見づらく、並べる順番が分かりづらいという課題がありました",
+                  "そこをうまくAIに指示したり、手触りを何度も検証しながら変更していきました"
                 ]
               }
             ],
+            links: [
+              { label: "ブラウザで遊ぶ (UnityRoom)", url: "https://unityroom.com/games/shelf-care", primary: true },
+              { label: "プレイ動画を見る (YouTube)", url: "https://youtu.be/PTnkvaDPf9c", primary: false },
+              { label: "ソースコードを見る (GitHub)", url: "https://github.com/TsukasaUrakawa/First-Game", primary: false }
+            ]
+          }
+        ]
+      },
             links: [
               { label: "GitHub でコードを見る", url: "https://github.com/TsukasaUrakawa", primary: true }
             ]
